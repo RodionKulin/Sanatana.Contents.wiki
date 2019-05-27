@@ -23,8 +23,10 @@ Dependencies are assembled using Autofac. There are predefined Autofac modules t
 ## Required additional DI registrations
 1)If not using ElasticSearch you will need to register NoSearchQueries<> concrete class similar to this Autofac registration. Here ObjectId generic paramter is used alongside MongoDb storage. When using EntityFrameworkCore it would be Long: 
 
-`builder.RegisterType<NoSearchQueries<ObjectId>>()`<br/>
-`.As<ISearchQueries<ObjectId>>()`<br/>
-`.SingleInstance();`
+```csharp
+builder.RegisterType<NoSearchQueries<ObjectId>>()
+    .As<ISearchQueries<ObjectId>>()
+    .SingleInstance();
+```
 
 2)`IUserRolesQueries<TKey>` interface is required but not implemented by default. You will have to create a class implementing this interface to return roles for a user and register it with Dependency Injection.
