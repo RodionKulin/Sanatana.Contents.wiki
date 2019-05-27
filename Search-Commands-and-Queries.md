@@ -1,4 +1,4 @@
-### Command and Queries
+### Commands and Queries
 `ISearchQueries<TKey>` interface is used for search index CRUD operations. Pipelines by default use this interface to modify search index.
 
 To make search queries use `ISearchQueries<TKey>.FindByInput` method. It allows to:<br/>
