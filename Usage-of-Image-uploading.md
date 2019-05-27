@@ -1,3 +1,7 @@
+### IUploadImagePipeline
+`IUploadImagePipeline` pipeline can be used to download, format and resize image. Possibly create several files with different sizes and formats. It requires `FilePathProvider` for each image path template to be present in Dependency Injection container.
+
+
 ### FilePathProvider usage
 FilePathProvider is responsible for constructing relative file paths used to <br/>
 -serve file on url;<br/>
