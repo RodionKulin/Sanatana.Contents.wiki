@@ -1,7 +1,9 @@
-There are two services to launch as background jobs. They share the same IContentRegularJob interface with single Execute method. It is the responsibility of your application to 
--register regular job services in DI container
+### Launch
+There are two services to launch as background jobs. They share the same IContentRegularJob interface with single Execute method. It is the responsibility of your application to<br/>
+-register regular job services in DI container;<br/>
 -acquire from DI container and launch using mechanism suitable for background services in your application.
 
+### Predefined background jobs
 1)IndexFutureContentJob<TKey, TContent>
 By default Content pipelines do not add entity to search index if PublishDate is in future. This service will check PublishDates of existing Content in database and add it to search index. For each Content type it is required to launch a new job specifying different entity type as generic parameter in concrete class IndexFutureContentJob<TKey, TContent>.
 
