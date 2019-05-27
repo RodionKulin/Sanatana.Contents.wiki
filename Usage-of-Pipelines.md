@@ -26,9 +26,11 @@ Each pipeline has several generic parameters. It allows <br/>
 
 ### Generic parameters examples
 1)Insert pipeline for default Category<TKey> entity and EntityFramework storage<br/>
-`IInsertCategoryPipeline<TKey, TCategory>`<br/>
-`where TKey : struct`<br/>
-`where TCategory : Category<TKey>`
+```csharp
+interface IInsertCategoryPipeline<TKey, TCategory>
+    where TKey : struct
+    where TCategory : Category<TKey>
+```
 
 `TKey` should be `long` when using predefined EntityFramework storage queries.
 `TCategory` should be `Category<long>` if you don't need additional properties on the category. In the end resulting in pipeline<br/>
@@ -36,23 +38,29 @@ Each pipeline has several generic parameters. It allows <br/>
 
 
 2)Delete pipeline for custom `Comment<TKey>` entity and MongoDb storage<br/>
-`DeleteCommentPipeline<TKey, TCategory, TContent, TComment>` <br/>
-`where TKey : struct`<br/>
-`where TCategory : Category<TKey>`<br/>
-`where TContent : Content<TKey>`<br/>
-`where TComment : Comment<TKey>`
+```csharp
+class DeleteCommentPipeline<TKey, TCategory, TContent, TComment>
+    where TKey : struct
+    where TCategory : Category<TKey>
+    where TContent : Content<TKey>
+    where TComment : Comment<TKey>
+```
 
 `TKey` should be `ObjectId` when using predefined MongoDb storage queries.<br/>
 `TCategory` should be `Category<ObjectId>` if you don't need additional properties on the category.<br/>
 `TContent` should be `Content<ObjectId>` if you don't need additional properties on the content.<br/>
 `TComment` to use custom entity with CommentTitle property should derive from `Comment<ObjectId>`
 
-`public class MyCustomCommentEntity : Comment<ObjectId>{`<br/>
-	`public CommentTitle {get;set;}`<br/>
-`}`
+```csharp
+public class MyCustomCommentEntity : Comment<ObjectId>{
+	public CommentTitle {get;set;}
+}
+```
 
 Resulting in pipeline
-`IDeleteCommentPipeline<ObjectId, Category<ObjectId>, Content<ObjectId>, MyCustomCommentEntity>`
+```csharp
+interface IDeleteCommentPipeline<ObjectId, Category<ObjectId>, Content<ObjectId>, MyCustomCommentEntity>
+```
 
 
 
@@ -61,7 +69,9 @@ Resulting in pipeline
 
 ### Inject
 Inject pipeline using interface for that specific pipeline, so it can be mocked during unit testing in future. Similar to <br/>
-`IInsertContentPipeline<TKey, TCategory, TContent>`
+```csharp
+interface IInsertContentPipeline<TKey, TCategory, TContent>
+```
 
 
 ### Edit pipeline flow
@@ -70,7 +80,9 @@ To remove, replace or append new actions to the pipeline use `IPipeline<TInput, 
 
 ### Execute pipeline
 Call execute method providing input model and optional output model, that will be returned by default on success.<br/>
-`Task<TOutput> Execute(TInput inputModel, TOutput outputModel);`
+```csharp
+Task<TOutput> Execute(TInput inputModel, TOutput outputModel);
+```
 
 
 ### Handle results
