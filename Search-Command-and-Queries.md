@@ -8,18 +8,19 @@ To make search queries use `ISearchQueries<TKey>.FindByInput` method. It allows 
 -select the page.
 
 Example query to search among categories and content that has included content ids looks like this:<br/>
-`elasticSearchQueriesInstance.FindByInput(new SearchParams`<br/>
-`{`<br/>
-	`Input = "get me what i'm looking for",`<br/>
-	`Page = 1,`<br/>
-	`PageSize = 20,`<br/>
-	`Highlight = true,`<br/>
-	`TypesToSearch = new List<EntitySearchParams>`<br/>
-	`{`<br/>
-		`new EntitySearchParams<ContentIndexed<long>>()`<br/>
-			`.Filter(x => _insertedIds.Contains(x.ContentId)),`<br/>
-		`new EntitySearchParams<CategoryIndexed<long>>()`<br/>
-	`}`<br/>
-`});`
-
+```csharp
+elasticSearchQueriesInstance.FindByInput(new SearchParams
+{
+	Input = "get me what i'm looking for",
+	Page = 1,
+	PageSize = 20,
+	Highlight = true,
+	TypesToSearch = new List<EntitySearchParams>
+	{
+		new EntitySearchParams<ContentIndexed<long>>()
+			.Filter(x => _insertedIds.Contains(x.ContentId)),
+		new EntitySearchParams<CategoryIndexed<long>>()
+	}
+});
+```
 
