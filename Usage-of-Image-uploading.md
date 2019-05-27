@@ -3,11 +3,11 @@
 
 
 ### FilePathProvider usage
-FilePathProvider is responsible for constructing relative file paths used to <br/>
+`FilePathProvider` is responsible for constructing relative file paths used to <br/>
 -serve file on url;<br/>
 -store in file system.
 
-FilePathProvider includes several segments to create full path from<br/>
+`FilePathProvider` includes several segments to create full path from<br/>
 `{BaseUrl}/{RelativePathFormat}/{NameFormat}`
 
 1. BaseUrl<br/>
