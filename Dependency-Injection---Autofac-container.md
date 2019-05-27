@@ -2,7 +2,7 @@
 Dependencies are assembled using Autofac. There are predefined Autofac modules to choose from several specific implementations. Like choosing between EntityFrameworkCore or MongoDb storage. You could also register all the interfaces with a Dependency Injection container of your choice looking at Autofac modules and interfaces used there.
 
 ## Predefined Autofac modules for existing libraries
--`Sanatana.Contents`<br/>
+-Sanatana.Contents<br/>
 `CachingAutofacModule`<br/>
 `ContentAutofacModule`<br/>
 `FilesAutofacModule`<br/>
